@@ -1,0 +1,21 @@
+# Ignore virtual environment
+env/
+
+# Ignore Python cache files
+*.pyc
+__pycache__/
+
+# Ignore local database
+db.sqlite3
+
+# Ignore media uploads (optional, since these can be re-uploaded)
+media/
+
+# Ignore Node modules (if you later install Tailwind via npm)
+node_modules/
+
+# Ignore editor settings
+.vscode/
+
+# Ignore environment variables (your secret keys)
+.env

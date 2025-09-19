@@ -1,0 +1,18 @@
+{% extends "events/base.html" %}
+
+{% block title %}Hackathons{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Upcoming Hackathons</h2>
+<div class="list-group">
+    {% for hackathon in hackathons %}
+        <a href="{{ hackathon.get_absolute_url }}" class="list-group-item list-group-item-action">
+            <h5>{{ hackathon.title }}</h5>
+            <p>{{ hackathon.description|truncatewords:20 }}</p>
+            <small>{{ hackathon.start_date|date:"M d, Y H:i" }} - {{ hackathon.end_date|date:"M d, Y H:i" }}</small>
+        </a>
+    {% empty %}
+        <p>No hackathons available right now.</p>
+    {% endfor %}
+</div>
+{% endblock %}

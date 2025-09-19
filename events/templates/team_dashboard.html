@@ -1,0 +1,15 @@
+{% extends "events/base.html" %}
+
+{% block title %}Team Dashboard{% endblock %}
+
+{% block content %}
+<h2>Team: {{ team.name }}</h2>
+<p><b>Hackathon:</b> {{ team.hackathon.title }}</p>
+<p><b>Members:</b> 
+    {% for member in team.members.all %}
+        {{ member.username }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+
+<a href="{% url 'events:project_submit' team.id %}" class="btn btn-success">Submit Project</a>
+{% endblock %}

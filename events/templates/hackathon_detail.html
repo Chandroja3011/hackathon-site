@@ -1,0 +1,21 @@
+{% extends "events/base.html" %}
+
+{% block title %}{{ hackathon.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ hackathon.title }}</h2>
+<p>{{ hackathon.description }}</p>
+<p><b>Dates:</b> {{ hackathon.start_date }} to {{ hackathon.end_date }}</p>
+<p><b>Location:</b> {{ hackathon.location }}</p>
+
+<h3>Teams</h3>
+<ul>
+    {% for team in hackathon.teams.all %}
+        <li>{{ team.name }} (Leader: {{ team.leader.username }})</li>
+    {% empty %}
+        <li>No teams yet.</li>
+    {% endfor %}
+</ul>
+
+<a href="#" class="btn btn-primary">Join / Create Team</a>
+{% endblock %}
